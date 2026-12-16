@@ -1,0 +1,114 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.0.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+
+    <changeSet author="pedro (generated)" id="1597329682799-24">
+        <createTable tableName="crd_entity">
+            <column autoIncrement="true" name="id" type="INT UNSIGNED">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(45)"/>
+            <column name="label" type="VARCHAR(45)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pedro (generated)" id="1597329682799-25">
+        <createTable tableName="crd_field">
+            <column autoIncrement="true" name="id" type="INT UNSIGNED">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(127)"/>
+            <column name="label" type="VARCHAR(127)"/>
+            <column name="type" type="VARCHAR(45)"/>
+            <column name="place_holder" type="VARCHAR(127)"/>
+            <column defaultValueBoolean="false" name="mandatory" type="BIT"/>
+            <column defaultValueComputed="NULL" name="presentation_order" type="INT"/>
+            <column defaultValueComputed="NULL" name="crd_entity_id" type="INT UNSIGNED"/>
+            <column name="value_field" type="VARCHAR(45)"/>
+            <column name="label_field" type="VARCHAR(45)"/>
+            <column name="load_item_url" type="VARCHAR(255)"/>
+            <column name="load_by_id_url" type="VARCHAR(255)"/>
+            <column name="search_content_field" type="VARCHAR(45)"/>
+            <column defaultValueBoolean="false" name="read_only" type="BIT"/>
+            <column name="template" type="VARCHAR(45)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pedro (generated)" id="1597329682799-26">
+        <createTable tableName="crd_field_value">
+            <column autoIncrement="true" name="id" type="INT UNSIGNED">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="label" type="VARCHAR(45)"/>
+            <column name="value" type="VARCHAR(45)"/>
+            <column defaultValueComputed="NULL" name="crd_field_id" type="INT UNSIGNED"/>
+            <column defaultValueComputed="NULL" name="presentation_order" type="INT"/>
+            <column defaultValueBoolean="false" name="removed" type="BIT"/>
+        </createTable>
+    </changeSet>
+    
+    
+    
+    
+    <changeSet author="pedro (generated)" id="1597329682799-90">
+        <createIndex indexName="fk_crd_entity_field_crd_entity1_idx" tableName="crd_field">
+            <column defaultValueComputed="NULL" name="crd_entity_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="pedro (generated)" id="1597329682799-91">
+        <createIndex indexName="fk_crd_field_value_crd_field1_idx" tableName="crd_field_value">
+            <column defaultValueComputed="NULL" name="crd_field_id"/>
+        </createIndex>
+    </changeSet>
+    
+    
+    
+    
+    <changeSet author="pedro (generated)" id="1597329682799-164">
+        <addForeignKeyConstraint baseColumnNames="crd_entity_id" baseTableName="crd_field" constraintName="fk_crd_entity_field_crd_entity1" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="crd_entity" validate="true"/>
+    </changeSet>
+    <changeSet author="pedro (generated)" id="1597329682799-165">
+        <addForeignKeyConstraint baseColumnNames="crd_field_id" baseTableName="crd_field_value" constraintName="fk_crd_field_value_crd_field1" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="crd_field" validate="true"/>
+    </changeSet>
+
+    <changeSet author="Pedro Leite" id="20240308 1540">
+        <addColumn tableName="crd_entity">
+            <column name="base_url" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet author="Pedro Leite" id="20240308 1740">
+        <addColumn tableName="crd_field">
+            <column name="editable" type="BIT" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+
+    <changeSet author="Pedro Leite" id="20240318 1740">
+        <addColumn tableName="crd_field">
+            <column name="max_file_size" type="INT UNSIGNED"/>
+            <column name="file_extensions" type="VARCHAR(255)"/>
+            <column name="base64Field" type="VARCHAR(255)"/>
+
+            <column name="max_width" type="INT UNSIGNED"/>
+            <column name="max_height" type="INT UNSIGNED"/>
+        </addColumn>
+    </changeSet>
+
+
+    <changeSet author="Pedro Leite" id="20240906 1700">
+        <modifyDataType tableName="crd_field" columnName="label" newDataType="VARCHAR(8192)"/>
+    </changeSet>
+
+    <changeSet author="Pedro Leite" id="2025 1243">
+        <addColumn tableName="crd_entity">
+            <column name="desktopListViewType" type="VARCHAR(64)"/>
+            <column name="mobileListViewType" type="VARCHAR(64)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet author="Pedro Leite" id="20250703 1000">
+        <addColumn tableName="crd_entity">
+            <column name="entity_name" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+ </databaseChangeLog>
